@@ -13,6 +13,12 @@ require __DIR__ . '/template/menu_superior.php';
         // Los formularios de Inicio y Comentarios envían sus datos a esta página.
         $objComentarios = new Comentarios();
         $objComentarios->processForm();
+
+        require_once __DIR__ . '/app/comentarios_lista.php';
+        $lista = new ComentariosLista();
+        $comentarios = $lista->leer();
+        $total = $lista->contar();
+        require __DIR__ . '/template/lista_comentarios.php';
         ?>
     </div>
 </main>
