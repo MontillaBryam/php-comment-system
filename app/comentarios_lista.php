@@ -1,62 +1,82 @@
 <?php
 // Autor: Hadi
-// Parte 2: Mostrar datos y contador
+// Coautor: Dioys 
+// Parte 2: Mostrar datos y contador (formato del maestro: registros JSON separados por ####)
 
 class ComentariosLista
 {
     private $archivo;
+    private $rutaContador;
+    private $separador = '####';
 
     public function __construct()
     {
-        $this->archivo = __DIR__ . '/../comments.txt';
+        $carpeta = __DIR__ . '/../data';
+        $this->archivo = $carpeta . '/comentarios.txt';
+        $this->rutaContador = $carpeta . '/contador.txt';
     }
 
-    // Formato de cada linea: nombre|fecha|comentario
+    // mostrar los datos
+    // Devuelve los comentarios, el más nuevo primero.
+    // Cada elemento: array('id', 'nombre', 'fecha', 'texto')
     public function leer()
     {
+        if (!is_file($this->archivo)) {
+            return array();
+        }
+
+        $f = fopen($this->archivo, 'r');
+        if (!$f) {
+            return array();
+        }
+
+        // Bloqueo compartido: espera si alguien está escribiendo
+        flock($f, LOCK_SH);
+        $data = stream_get_contents($f);
+        flock($f, LOCK_UN);
+        fclose($f);
+
+        $data = explode($this->separador, $data);
+
+        // Después del último #### queda un elemento vacío, se quita
+        if (count($data) > 0 && trim(end($data)) === '') {
+            array_pop($data);
+        }
+
         $comentarios = array();
 
-        if (!file_exists($this->archivo)) {
-            return $comentarios;
-        }
+        foreach ($data as $registro) {
+            $registro = json_decode(trim($registro), true);
 
-        $lineas = file($this->archivo);
-
-        foreach ($lineas as $linea) {
-            $linea = trim($linea);
-
-            if ($linea == '') {
+            // Si algún registro está dañado, se omite
+            if (!is_array($registro)) {
                 continue;
             }
 
-            $partes = explode('|', $linea, 3);
-
-            if (count($partes) < 3) {
-                continue;
-            }
-
-            $comentario = array(
-                'nombre' => $partes[0],
-                'fecha' => $partes[1],
-                'texto' => $partes[2]
+            $comentarios[] = array(
+                'id'     => $registro['id'] ?? 0,
+                'nombre' => $registro['nombre'] ?? '',
+                'fecha'  => $registro['fecha'] ?? '',
+                'texto'  => $registro['comentario'] ?? ''
             );
-
-            // se pone al inicio para que el mas nuevo salga primero
-            array_unshift($comentarios, $comentario);
         }
 
-        return $comentarios;
+        // muestra el mas nuevo primero
+        return array_reverse($comentarios);
     }
 
+    // Total de comentarios, leido del archivo contador
     public function contar()
     {
-        $comentarios = $this->leer();
-        $total = 0;
+        if (!is_file($this->rutaContador)) {
+            // Si no existe, se calcula una vez y se crea (como en el video)
+            $total = count($this->leer());
 
-        foreach ($comentarios as $c) {
-            $total = $total + 1;
+            if (is_dir(dirname($this->rutaContador))) {
+                file_put_contents($this->rutaContador, $total, LOCK_EX);
+            }
+            return $total;
         }
-
-        return $total;
+        return (int) trim(file_get_contents($this->rutaContador));
     }
 }

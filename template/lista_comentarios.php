@@ -17,8 +17,10 @@
             <div class="card mb-3 shadow-sm">
                 <div class="card-body">
                     <h5 class="card-title"><?php echo htmlspecialchars($c['nombre']); ?></h5>
-                    <h6 class="card-subtitle mb-2 text-muted"><?php echo htmlspecialchars($c['fecha']); ?></h6>
-                    <p class="card-text"><?php echo htmlspecialchars($c['texto']); ?></p>
+                    <h6 class="card-subtitle mb-2 text-muted">
+                        <?php echo date('d/m/y H:i' , strtotime($c['fecha'])); ?>
+                    </h6>
+                    <p class="card-text"><?php echo nl2br( htmlspecialchars($c['texto'])); ?></p>
                 </div>
             </div>
         <?php } ?>
