@@ -1,0 +1,13 @@
+<?php
+$titulo = 'Tienda de ejemplo';
+require __DIR__ . '/template/encabezado.php';
+require __DIR__ . '/template/menu_superior.php';
+?>
+<main class="container flex-grow-1 py-5">
+    <?php require __DIR__ . '/template/productos.php'; ?>
+    <div class="mx-auto" style="max-width: 44rem">
+        <h1>Comentarios</h1>
+        <?php require __DIR__ . '/template/form_comentarios.php'; ?>
+    </div>
+</main>
+<?php require __DIR__ . '/template/pie.php'; ?>
