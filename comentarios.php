@@ -39,11 +39,12 @@ require __DIR__ . '/template/encabezado.php';
 require __DIR__ . '/template/menu_superior.php';
 ?>
 <main class="container flex-grow-1 py-5">
-    <div class="mx-auto" style="max-width: 44rem">
-        <h1>Comentarios</h1>
+    <div class="zona-comentarios">
+        <h1 class="titulo-seccion">Comentarios</h1>
+        <p class="subtitulo">Deja tu opinión y mira lo que dicen los demás.</p>
 
         <?php if ($mensajeOk) { ?>
-            <div class="alert alert-success"><?php echo htmlspecialchars($mensajeOk); ?></div>
+            <div class="alert alert-success" role="status"><?php echo htmlspecialchars($mensajeOk); ?></div>
         <?php } ?>
 
         <?php echo $objComentarios->getForm(true, $errores, $viejos); ?>

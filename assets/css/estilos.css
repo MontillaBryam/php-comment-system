@@ -1,0 +1,245 @@
+/* ============================================================
+   Tienda de ejemplo · estilos propios (se apoya en Bootstrap 5)
+   Paleta: 0A1931 · 1A3D63 · 4A7FA7 · B3CFE5 · F6FAFD
+   ============================================================ */
+:root {
+    --noche: #0A1931;        /* fondo oscuro, texto principal */
+    --marino: #1A3D63;       /* botones y elementos de énfasis */
+    --acero: #4A7FA7;        /* acento, bordes activos, decoración */
+    --hielo: #B3CFE5;        /* fondos suaves, detalles sobre oscuro */
+    --fondo: #F6FAFD;        /* fondo de la página */
+    --superficie: #FFFFFF;
+    --texto-suave: #4B6580;
+    --borde: #D3E1EC;
+    --radio-grande: 20px;
+    --radio-medio: 12px;
+    --sombra: 0 1px 2px rgba(10, 25, 49, .06), 0 10px 26px -14px rgba(10, 25, 49, .28);
+}
+
+body {
+    font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--fondo);
+    color: var(--noche);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand {
+    font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -.02em;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--acero);
+    outline-offset: 2px;
+}
+
+/* ---------- Barra superior ---------- */
+.barra {
+    background: var(--noche);
+    padding-block: .85rem;
+}
+.barra .navbar-brand {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+.barra .marca {
+    display: inline-grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--hielo);
+    color: var(--noche);
+    font-weight: 800;
+    font-size: 1rem;
+}
+.barra .enlace {
+    color: var(--hielo);
+    text-decoration: none;
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    font-size: .95rem;
+    font-weight: 500;
+    transition: background .2s, color .2s;
+}
+.barra .enlace:hover { color: #fff; background: var(--marino); }
+.barra .enlace.activo { background: var(--hielo); color: var(--noche); }
+.barra a:focus-visible { outline-color: var(--hielo); }
+
+/* ---------- Portada ---------- */
+.portada {
+    background: var(--noche);
+    color: #fff;
+    border-radius: var(--radio-grande);
+    padding: clamp(2rem, 6vw, 4rem);
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+}
+.portada::before,
+.portada::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+}
+.portada::before {
+    right: 5rem;
+    bottom: -7rem;
+    width: 14rem;
+    height: 14rem;
+    background: var(--marino);
+}
+.portada::after {
+    right: -4rem;
+    top: -4rem;
+    width: 16rem;
+    height: 16rem;
+    background: var(--acero);
+    opacity: .55;
+}
+.portada h1 {
+    font-size: clamp(1.7rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+.portada p {
+    color: var(--hielo);
+    font-size: 1.15rem;
+    max-width: 38ch;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Productos ---------- */
+.producto {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+.producto .imagen {
+    display: grid;
+    place-items: center;
+    font-size: 4.5rem;
+    padding: 2.2rem 1rem;
+}
+.producto .tono-1 { background: var(--hielo); }
+.producto .tono-2 { background: #D5E4F0; }
+.producto .tono-3 { background: #94B6D2; }
+.producto .card-body { padding: 1.4rem 1.5rem 1.6rem; }
+.producto h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: .35rem; color: var(--noche); }
+.producto .descripcion { color: var(--texto-suave); margin-bottom: 1.1rem; }
+.producto .precio {
+    display: inline-block;
+    background: var(--marino);
+    color: #fff;
+    font-weight: 700;
+    padding: .3rem .85rem;
+    border-radius: 999px;
+    margin: 0;
+}
+.nota-catalogo { color: var(--texto-suave); font-size: .85rem; margin-top: 1rem; }
+
+/* ---------- Comentarios ---------- */
+.zona-comentarios { max-width: 44rem; margin-inline: auto; }
+.zona-comentarios .titulo-seccion { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 800; margin-bottom: .25rem; color: var(--noche); }
+.zona-comentarios .subtitulo { color: var(--texto-suave); margin-bottom: 1.5rem; }
+
+/* Formulario (sirve para form_comentarios.php y para el que genera getForm()) */
+.zona-comentarios form.card,
+.zona-comentarios .card-body > form {
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    box-shadow: var(--sombra);
+    padding: .5rem;
+}
+.zona-comentarios .form-label { font-weight: 600; margin-bottom: .35rem; color: var(--noche); }
+.zona-comentarios .form-control {
+    border: 1.5px solid var(--borde);
+    border-radius: var(--radio-medio);
+    padding: .7rem .95rem;
+    background: var(--fondo);
+    color: var(--noche);
+    transition: border-color .2s, box-shadow .2s;
+}
+.zona-comentarios .form-control::placeholder { color: #7D94A9; }
+.zona-comentarios .form-control:focus {
+    border-color: var(--acero);
+    box-shadow: 0 0 0 .25rem rgba(74, 127, 167, .25);
+    background: #fff;
+}
+.zona-comentarios .btn-primary {
+    --bs-btn-bg: var(--marino);
+    --bs-btn-border-color: var(--marino);
+    --bs-btn-hover-bg: var(--noche);
+    --bs-btn-hover-border-color: var(--noche);
+    --bs-btn-active-bg: var(--noche);
+    --bs-btn-active-border-color: var(--noche);
+    --bs-btn-focus-shadow-rgb: 74, 127, 167;
+    border-radius: 999px;
+    padding: .65rem 1.6rem;
+    font-weight: 600;
+}
+.zona-comentarios .alert { border-radius: var(--radio-medio); border: 0; }
+.zona-comentarios .is-invalid { border-color: #C0392B; }
+
+/* Lista de comentarios */
+.zona-comentarios .lista-titulo { font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--noche); }
+.contador {
+    background: var(--hielo);
+    color: var(--noche);
+    font-weight: 700;
+    font-size: .9rem;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+}
+.comentario {
+    display: flex;
+    gap: 1rem;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--acero);
+    border-radius: var(--radio-medio);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: .9rem;
+}
+.comentario .avatar {
+    flex: 0 0 auto;
+    width: 2.7rem;
+    height: 2.7rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--marino);
+    color: var(--hielo);
+    font-weight: 700;
+    font-family: 'Bricolage Grotesque', sans-serif;
+}
+.comentario .autor { font-weight: 700; margin: 0; color: var(--noche); }
+.comentario .fecha { color: var(--texto-suave); font-size: .82rem; }
+.comentario .texto { margin: .35rem 0 0; overflow-wrap: anywhere; }
+.vacio {
+    border: 1.5px dashed var(--acero);
+    border-radius: var(--radio-medio);
+    padding: 1.6rem;
+    text-align: center;
+    color: var(--texto-suave);
+    background: transparent;
+}
+
+/* ---------- Pie ---------- */
+.pie { background: var(--noche); color: var(--hielo); padding-block: 1.6rem; font-size: .9rem; }
+.pie strong { color: #fff; font-family: 'Bricolage Grotesque', sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
