@@ -1,89 +1,159 @@
-# php-comment-system
+# Sistema de Comentarios en PHP
 
-**Deja tu comentario** es un proyecto grupal con PHP, HTML y Bootstrap. La tienda de demostración incluye una página de comentarios y un formulario para que el equipo implemente el CRUD con un archivo de texto.
+**Deja tu comentario** es un proyecto grupal desarrollado con PHP, HTML y Bootstrap. Consiste en una tienda de demostración que incluye una página de comentarios y un formulario donde el usuario escribe su nombre y su comentario. El sistema permite publicar, almacenar y visualizar los comentarios de los usuarios.
 
-## Requisitos
+El proyecto parte del repositorio base de Bryam Montilla ([MontillaBryam/php-comment-system](https://github.com/MontillaBryam/php-comment-system)), del cual se hizo un fork para el despliegue y la documentación.
 
-PHP 8.2 o superior, Git, VS Code y un navegador. Puedes usar PHP desde Laragon o XAMPP. Los estilos de Bootstrap requieren conexión a internet.
+**Demo en Railway:** _[completar con el enlace de la aplicación]_
 
-## Descargar el proyecto
+## Tabla de contenidos
 
-En PowerShell o en la terminal de VS Code, clona el repositorio y entra a la carpeta del proyecto.
+- [Tecnologías y herramientas](#tecnologías-y-herramientas)
+- [Estructura del proyecto](#estructura-del-proyecto)
+- [Instalación y ejecución local](#instalación-y-ejecución-local)
+- [Desarrollo del proyecto por fases](#desarrollo-del-proyecto-por-fases)
+- [Paleta de colores](#paleta-de-colores)
+- [Despliegue en Railway](#despliegue-en-railway)
+- [Trabajo en equipo con Git](#trabajo-en-equipo-con-git)
+- [Equipo y roles](#equipo-y-roles)
 
-```powershell
-git clone https://github.com/MontillaBryam/php-comment-system.git
-cd php-comment-system
-```
+## Tecnologías y herramientas
 
-Si ya clonaste el repositorio, abre esa carpeta en VS Code. Para iniciar el proyecto en Windows, elige uno de estos métodos.
+| Herramienta | Uso |
+| --- | --- |
+| PHP 8.2 o superior | Lenguaje del servidor y lógica de comentarios |
+| HTML y Bootstrap | Estructura y estilos de la interfaz (Bootstrap requiere conexión a internet) |
+| Laragon | Servidor local de desarrollo |
+| Git y GitHub | Control de versiones y trabajo en equipo mediante ramas y Pull Requests |
+| VS Code | Editor de código |
+| Archivo de texto (txt) | Almacenamiento de los comentarios |
+| Railway | Plataforma donde se desplegó el proyecto |
 
-### Método 1. Desde la consola
-
-1. Abre PowerShell o la terminal de VS Code en la carpeta donde está `router.php`.
-2. Comprueba que la consola reconoce PHP con `php -v`. Si el comando no aparece, agrega la carpeta de tu instalación de PHP al `PATH` de Windows, vuelve a abrir la terminal y repite la comprobación.
-3. Inicia el servidor de PHP.
-
-   ```powershell
-   php -S localhost:8000 router.php
-   ```
-
-4. Abre [http://localhost:8000](http://localhost:8000) en el navegador. Deja la terminal abierta mientras trabajas. Para detener el servidor, pulsa `Ctrl + C`.
-
-### Método 2. Desde Laragon
-
-1. Coloca la carpeta completa `php-comment-system` en `C:\laragon\www` o en la carpeta `www` de tu instalación de Laragon. El archivo principal debe quedar en `C:\laragon\www\php-comment-system\index.php`. Si todavía no has clonado el repositorio, puedes ejecutar `git clone` desde esa carpeta `www`.
-2. Abre Laragon y pulsa **Start All** para arrancar el servidor web.
-3. Abre [http://localhost/php-comment-system/](http://localhost/php-comment-system/). Si configuraste otro puerto en Laragon, inclúyelo después de `localhost`.
-4. Si trabajas desde VS Code, abre la copia que está en `www` para que el navegador muestre tus cambios. Para detener los servicios, pulsa **Stop** en Laragon.
-
-Con cualquiera de los dos métodos, entra a **Comentarios**, escribe un nombre y un comentario y pulsa **Publicar comentarios**. Debajo del formulario aparecerán los datos recibidos por PHP.
-
-## Estructura
+## Estructura del proyecto
 
 | Ruta | Contenido |
 | --- | --- |
-| `index.php` | Página principal de la tienda. |
-| comentarios.php | Muestra el formulario y llama al método que recibe el envío. |
-| app/comentarios_bk.php | Clase que recibe los datos del formulario y muestra la salida de prueba. |
-| `template/form_comentarios.php` | Formulario para enviar el nombre y el comentario. |
-| `template/` | Encabezado, menú, productos y pie reutilizables. |
-| `router.php` | Permite abrir las dos páginas durante el desarrollo local. |
+| `index.php` | Página principal de la tienda |
+| `comentarios.php` | Muestra el formulario y llama al método que recibe el envío |
+| `app/comentarios_bk.php` | Clase que recibe y procesa los datos del formulario |
+| `template/` | Encabezado, menú, productos y pie de página reutilizables |
+| `template/form_comentarios.php` | Formulario para enviar el nombre y el comentario |
+| `assets/css/` | Hojas de estilo del proyecto |
+| `data/` | Datos de los comentarios |
+| `router.php` | Permite abrir las páginas durante el desarrollo local con el servidor integrado de PHP |
 
-La validación, el guardado, la lectura, la edición y la eliminación quedan a cargo del equipo. Cuando implementen el almacenamiento, pueden usar `comments.txt`, que ya está incluido en `.gitignore`.
+## Instalación y ejecución local
 
+### Requisitos
 
-## Trabajo en equipo
+PHP 8.2 o superior, Git, VS Code y un navegador. PHP se puede usar desde Laragon o XAMPP.
 
-### 1. Crear una rama para tu tarea
+### Descargar el proyecto
 
-Antes de comenzar, actualiza `main` y crea una rama. Usa un nombre relacionado con tu tarea; `feat/formulario` es un ejemplo.
-
-```sh
-git switch main
-git pull --ff-only origin main
-git switch -c feat/formulario
+```bash
+git clone https://github.com/CarlosPerezGonzalez/php-comment-system.git
+cd php-comment-system
 ```
 
-### 2. Guardar y subir tus cambios
+### Opción 1: servidor integrado de PHP
 
-Después de guardar los archivos y probar tu trabajo:
+1. Abre la terminal en la carpeta donde está `router.php`.
+2. Comprueba que PHP está instalado con `php -v`.
+3. Inicia el servidor:
 
-```sh
-git status
-git add comentarios.php
-git commit -m "feat: agregar formulario de comentarios"
-git push -u origin feat/formulario
-```
+   ```bash
+   php -S localhost:8000 router.php
+   ```
 
-Cambia la ruta de ejemplo en `git add` por la de los archivos que editaste. Usa el nombre de tu rama y un mensaje que describa tu cambio. `commit` registra los cambios en tu computadora; `push` los sube a GitHub. Después del primer push de esa rama, puedes utilizar solamente `git push`.
+4. Abre <http://localhost:8000> en el navegador.
 
-### 3. Integrar el trabajo
+### Opción 2: Laragon (la usada en el proyecto)
 
-Abre un **Pull Request** en GitHub desde tu rama hacia `main`. Otro integrante debe revisar los cambios antes de integrarlos con **Merge**.
+1. Coloca la carpeta `php-comment-system` en `C:\laragon\www`.
+2. Abre Laragon y pulsa **Start All**.
+3. Abre <http://localhost/php-comment-system/> en el navegador.
 
-Después de integrar el Pull Request, vuelve a `main` y actualiza tu copia:
+Una vez abierto, entra a **Comentarios**, escribe un nombre y un comentario y pulsa **Publicar comentarios**.
 
-```sh
-git switch main
-git pull --ff-only origin main
-```
+## Desarrollo del proyecto por fases
+
+El trabajo se dividió en cuatro áreas, cada una a cargo de uno o más integrantes del equipo.
+
+### 1. Plantilla base del proyecto
+
+Se creó la plantilla de la tienda con PHP, HTML y Bootstrap, separada en partes reutilizables (encabezado, menú, productos y pie de página) dentro de la carpeta `template/`. Se trabajó con Laragon como entorno local.
+
+**Responsable:** Bryam Montilla.
+
+### 2. Apariencia y código de comentarios
+
+Se mejoró el aspecto visual de la plantilla y se hicieron retoques al código que recibe los comentarios del formulario.
+
+**Responsable:** Alexis Dawry Encarnación.
+
+### 3. Almacenamiento de los comentarios
+
+Siguiendo lo explicado por el profesor en el video «Mejorar código PHP», los comentarios se guardan en un archivo de texto (txt). Así cada comentario enviado queda almacenado y puede leerse de nuevo.
+
+**Responsable:** Diolys Samuel.
+
+### 4. Mostrar los datos y contador
+
+Se implementó la visualización de los comentarios guardados y un contador de comentarios.
+
+**Responsable:** Hadi Eugene Makhlouf Adrian.
+
+### 5. Despliegue y documentación
+
+Se desplegó el proyecto en Railway y se redactó esta documentación.
+
+**Responsable:** Carlos Pérez González.
+
+## Paleta de colores
+
+| Nombre | Código | Uso sugerido |
+| --- | --- | --- |
+| Midnight | `#122C4F` | Azul oscuro: encabezados y fondos principales |
+| Pearl Perfect | `#FBF9E4` | Crema: fondos claros y áreas de contenido |
+| Noir | `#000000` | Negro: textos y contrastes |
+| Ocean | `#5B88B2` | Azul medio: botones y acentos |
+
+## Despliegue en Railway
+
+El proyecto fue subido a Railway desde el repositorio de GitHub.
+
+**URL de la aplicación:** _[completar con el enlace de Railway]_
+
+> **Nota:** en Railway el sistema de archivos del contenedor puede reiniciarse cuando se vuelve a desplegar la aplicación. Si los comentarios se guardan en un archivo txt dentro del proyecto, podrían perderse en cada nuevo despliegue, salvo que se use un volumen persistente.
+
+## Trabajo en equipo con Git
+
+El equipo trabajó con ramas por tarea y Pull Requests hacia `main`:
+
+1. Crear una rama para la tarea:
+
+   ```bash
+   git switch main
+   git pull --ff-only origin main
+   git switch -c feat/formulario
+   ```
+
+2. Guardar y subir los cambios:
+
+   ```bash
+   git add <archivos>
+   git commit -m "feat: agregar formulario de comentarios"
+   git push -u origin feat/formulario
+   ```
+
+3. Abrir un Pull Request hacia `main`, que otro integrante revisa antes de hacer el Merge.
+
+## Equipo y roles
+
+| Integrante | Matrícula | Rol |
+| --- | --- | --- |
+| Bryam Montilla | 2024-1287 | Encargado de la plantilla del proyecto (Laragon) |
+| Alexis Dawry Encarnación | 2024-2437 | Mejora de la apariencia de la plantilla y retoques del código de comentarios |
+| Carlos Pérez González | 2025-1180 | Despliegue del proyecto y documentación |
+| Hadi Eugene Makhlouf Adrian | 2023-0981 | Mostrar datos y contador |
+| Diolys Samuel | 2025-2105 | Mejora del almacenamiento y datos de los comentarios |
