@@ -4,7 +4,7 @@
 
 El proyecto parte del repositorio base de Bryam Montilla ([MontillaBryam/php-comment-system](https://github.com/MontillaBryam/php-comment-system)), del cual se hizo un fork para el despliegue y la documentación.
 
-**Demo en Railway:** _[completar con el enlace de la aplicación]_
+**Demo en Railway:**  https://php-comment-system-production.up.railway.app/index.php
 
 ## Tabla de contenidos
 
@@ -122,9 +122,7 @@ Se desplegó el proyecto en Railway y se redactó esta documentación.
 
 El proyecto fue subido a Railway desde el repositorio de GitHub.
 
-**URL de la aplicación:** _[completar con el enlace de Railway]_
-
-> **Nota:** en Railway el sistema de archivos del contenedor puede reiniciarse cuando se vuelve a desplegar la aplicación. Si los comentarios se guardan en un archivo txt dentro del proyecto, podrían perderse en cada nuevo despliegue, salvo que se use un volumen persistente.
+**URL de la aplicación:** https://php-comment-system-production.up.railway.app/index.php
 
 ## Trabajo en equipo con Git
 
